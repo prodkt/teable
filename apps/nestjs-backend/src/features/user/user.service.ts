@@ -188,7 +188,7 @@ export class UserService {
   }
 
   async updateAvatar(id: string, avatarFile: { path: string; mimetype: string; size: number }) {
-    const path = join(StorageAdapter.getDir(UploadType.Avatar), id);
+    const path = `${StorageAdapter.getDir(UploadType.Avatar)}/${id}`;
     const bucket = StorageAdapter.getBucket(UploadType.Avatar);
     const { hash } = await this.storageAdapter.uploadFileWidthPath(bucket, path, avatarFile.path, {
       // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -239,7 +239,7 @@ export class UserService {
   }
 
   private async generateDefaultAvatar(id: string) {
-    const path = join(StorageAdapter.getDir(UploadType.Avatar), id);
+    const path = `${StorageAdapter.getDir(UploadType.Avatar)}/${id}`;
     const bucket = StorageAdapter.getBucket(UploadType.Avatar);
 
     const svgSize = [410, 410];
@@ -276,7 +276,7 @@ export class UserService {
         .get(url, async (stream) => {
           const contentType = stream?.headers?.['content-type']?.split(';')?.[0];
           const size = stream?.headers?.['content-length']?.split(';')?.[0];
-          const path = join(StorageAdapter.getDir(UploadType.Avatar), userId);
+          const path = `${StorageAdapter.getDir(UploadType.Avatar)}/${userId}`;
           const bucket = StorageAdapter.getBucket(UploadType.Avatar);
           const { hash } = await this.storageAdapter.uploadFile(bucket, path, stream, {
             // eslint-disable-next-line @typescript-eslint/naming-convention

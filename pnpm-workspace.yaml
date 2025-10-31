@@ -1,5 +1,22 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
-  - 'plugins'
+  - apps/*
+  - packages/*
+  - plugins
   - '!apps/electron'
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/client'
+  - '@prisma/engines'
+  - '@sentry/cli'
+  - '@swc/core'
+  - bcrypt
+  - core-js
+  - esbuild
+  - fsevents
+  - msgpackr-extract
+  - nestjs-pino
+  - prisma
+  - protobufjs
+  - sharp
+  - sqlite3

@@ -24,6 +24,11 @@
   ],
   "scripts": {
     "clean:global-cache": "rimraf ./.cache",
+    "docker:up": "powershell -File .\\docker-up.ps1",
+    "docker:down": "powershell -File .\\docker-down.ps1",
+    "docker:restart": "powershell -File .\\docker-restart.ps1",
+    "docker:status": "powershell -File .\\docker-compose-windows.ps1 -Action status -Force",
+    "docker:logs": "powershell -File .\\docker-compose-windows.ps1 -Action logs -Force",
     "deps:check": "pnpm --package=npm-check-updates@latest dlx npm-check-updates --configFileName .ncurc.yml --workspaces --root --mergeConfig",
     "deps:update": "pnpm --package=npm-check-updates@latest dlx npm-check-updates --configFileName .ncurc.yml -u --workspaces --root --mergeConfig",
     "build:packages": "pnpm -r -F './packages/**' build",
@@ -56,7 +61,8 @@
     "publish:latest:minor": "node ./scripts/publish.mjs minor latest",
     "publish:latest:major": "node ./scripts/publish.mjs major latest",
     "prepare": "run-s install:husky",
-    "run:plugin": "pnpm -F '@teable/plugin' dev"
+    "run:plugin": "pnpm -F '@teable/plugin' dev",
+    "preinstall": "node preinstall.js"
   },
   "dependencies": {
     "cross-env": "7.0.3"
@@ -82,5 +88,5 @@
     "pnpm": ">=9.13.0",
     "npm": "please-use-pnpm"
   },
-  "packageManager": "pnpm@9.13.0"
+  "packageManager": "pnpm@10.20.0+sha512.cf9998222162dd85864d0a8102e7892e7ba4ceadebbf5a31f9c2fce48dfce317a9c53b9f6464d1ef9042cba2e02ae02a9f7c143a2b438cd93c91840f0192b9dd"
 }

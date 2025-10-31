@@ -2,9 +2,12 @@
   <h1 align="center">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="static/assets/images/teable-vertical-dark.png">
-      <img alt="teable logo" height="150" src="static/assets/images/teable-vertical-light.png">
+      <img alt="teable logo" height="90%" width="90%" src="static/assets/images/teable-vertical-light.png">
     </picture>
   </h1>
+  <h2 align="center" style="color: red; border-width: 0;"><strong>IMPORTANT</strong></h2>
+    <p>This Teable Repo is a Fork and consists of specific changes to suit new Prodkt Ryzen AI 300 Series devices.</p><p> Use the official Teable monorepo per usual on Prodkt Apple devices.</p>
+  <hr>
   <h3 align="center"><strong>Manage Your Data & Connect Your Team</strong></h3>
   <p>Teable uses a simple, spreadsheet-like interface to create powerful database applications. Collaborate with your team in real-time, and scale to millions of rows
   <p>Try out Teable using our hosted version at <a href="https://teable.ai">teable.ai</a></p>
@@ -163,7 +166,6 @@ These platforms are easy to deploy with one click and come with free credits.
 
 [![Deploy on AlibabaCloud ComputeNest](https://service-info-public.oss-cn-hangzhou.aliyuncs.com/computenest-en.svg)](https://computenest.console.aliyun.com/service/instance/create/default?ServiceName=Teable%20%E7%A4%BE%E5%8C%BA%E7%89%88)
 
-
 ## Development
 
 #### 1. Initialize
@@ -201,6 +203,7 @@ pnpm dev
 ```
 
 By default, the plugin development server is not started. To preview and develop plugins, run:
+
 ```sh
 # build packages
 pnpm build:packages
@@ -209,8 +212,8 @@ pnpm build:packages
 cd plugins
 pnpm dev
 ```
-This will start the plugin development server on port 3002.
 
+This will start the plugin development server on port 3002.
 
 ## Why Teable?
 
